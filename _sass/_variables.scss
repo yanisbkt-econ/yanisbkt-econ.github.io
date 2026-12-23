@@ -1,0 +1,43 @@
+$indent-var                 : 1.3em;
+
+$sans-serif                 : system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+$type-size-3                : 1.563em;
+$type-size-4                : 1.25em;
+$type-size-5                : 1em;
+$type-size-6                : 0.75em;
+$type-size-7                : 0.6875em;
+
+$masthead-height            : 70px;
+
+$sidebar-link-max-width     : 250px;
+
+$gray                       : #7a8288;
+$light-gray                 : mix(#fff, $gray, 50%);
+$lighter-gray               : mix(#fff, $gray, 90%);
+
+$background-color           : #fff;
+$text-color                 : #000;
+$border-color               : $lighter-gray;
+
+$primary-color              : #7a8288;
+$accent-color               : #800020;
+$muted-text-color           : #666;
+
+$link-color                 : $accent-color;
+$masthead-link-color-hover  : mix(#000, $primary-color, 25%);
+
+$container-width            : 925px;
+$max-width                  : 1280px;
+$large                      : 57.8125em;
+$below-large                : 57.75em;
+$x-large                    : 64em;
+
+$border-radius              : 4px;
+$navicon-width              : 28px;
+$navicon-height             : 4px;
+$global-transition          : color 0.2s ease-in-out, background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, opacity 0.2s ease-in-out;
+
+$ease-out                   : cubic-bezier(0.32, 0.72, 0, 1);
+$ease-in                    : cubic-bezier(1, 0, 0.68, 0.28);
+$press-transition           : transform 0.1s ease-out, background-color 0.15s ease-out;

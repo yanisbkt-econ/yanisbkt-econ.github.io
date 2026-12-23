@@ -1,0 +1,84 @@
+.hidden {
+  display: none;
+  visibility: hidden;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  clip: rect(1px, 1px, 1px, 1px);
+  height: 1px !important;
+  width: 1px !important;
+  border: 0 !important;
+  overflow: hidden;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.5em;
+  left: 1em;
+  z-index: 30;
+  margin: 0;
+  padding: 0.5em 1em;
+  color: $accent-color;
+  white-space: nowrap;
+  text-decoration: none;
+  background: #fff;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+.navicon {
+  display: block;
+  position: relative;
+  width: $navicon-width;
+  height: $navicon-height;
+  background: #fff;
+  margin: auto;
+  transition: 0.3s;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: $navicon-width;
+    height: $navicon-height;
+    background: #fff;
+    transition: 0.3s;
+  }
+
+  &::before {
+    top: (-2 * $navicon-height);
+  }
+
+  &::after {
+    bottom: (-2 * $navicon-height);
+  }
+}
+
+.close .navicon {
+  background: transparent;
+
+  &::before,
+  &::after {
+    top: 0;
+  }
+
+  &::before {
+    transform: rotate3d(0, 0, 1, 45deg);
+  }
+
+  &::after {
+    transform: rotate3d(0, 0, 1, -45deg);
+  }
+}
+
+.sticky {
+  @media (min-width: $large) {
+    position: sticky;
+    top: 2em;
+  }
+}

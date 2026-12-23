@@ -1,0 +1,41 @@
+<div class="masthead">
+  <div class="masthead__inner-wrap">
+    <div class="masthead__menu">
+      <nav id="site-nav" class="greedy-nav" aria-label="{{ site.data.ui.main_menu[lang] }}">
+        <button type="button" aria-label="{{ site.data.ui.more_pages[lang] }}" aria-expanded="false" aria-controls="site-nav-more">
+          <span class="navicon"></span>
+        </button>
+        <ul class="visible-links">
+          {% for link in site.data.navigation[lang] %}
+            <li class="masthead__menu-item">
+              {% if link.url contains 'http' %}
+                <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.title }}</a>
+              {% else %}
+                <a href="{{ base_path }}{{ link.url }}"{% if page.url == link.url %} class="active" aria-current="page"{% endif %}>{{ link.title }}</a>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+        <div class="lang-switch">
+          <button type="button" class="lang-switch__button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-switch-menu" aria-label="{{ site.data.ui.language[lang] }}">
+            <svg class="lang-switch__globe" viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="6"/><ellipse cx="7" cy="7" rx="2.6" ry="6"/><line x1="1" y1="7" x2="13" y2="7"/></svg>
+            <span class="lang-switch__name">{{ site.data.ui.lang_name[lang] }}</span>
+            <svg class="lang-switch__chevron" viewBox="0 0 9 9" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="1.5,3.25 4.5,6.25 7.5,3.25"/></svg>
+          </button>
+          <ul class="lang-switch__menu" id="lang-switch-menu" hidden>
+            {% assign lang_codes = "en,fr" | split: "," %}{% for code in lang_codes %}
+              <li>
+                {% if code == lang %}
+                  <span class="lang-switch__item lang-switch__item--current" lang="{{ code }}" aria-current="true" tabindex="0">{{ site.data.ui.lang_name[code] }}<svg class="lang-switch__check" viewBox="0 0 10 10" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="1.5,5.25 4,7.75 8.5,2.5"/></svg></span>
+                {% else %}
+                  <a class="lang-switch__item" href="{{ base_path }}{{ alt_url }}" lang="{{ code }}" hreflang="{{ code }}">{{ site.data.ui.lang_name[code] }}</a>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+        <ul id="site-nav-more" class="hidden-links hidden"></ul>
+      </nav>
+    </div>
+  </div>
+</div>

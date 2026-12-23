@@ -1,0 +1,37 @@
+en:
+  - title: "Home"
+    url: /
+
+  - title: "Research"
+    url: /Research/
+
+  - title: "Talks"
+    url: /Talks/
+
+  - title: "Teaching"
+    url: /Teaching/
+
+  - title: "Miscellaneous"
+    url: /Miscellaneous/
+
+  - title: "CV"
+    url: https://yanisbkt-econ.github.io/files/MyCV.pdf
+
+fr:
+  - title: "Accueil"
+    url: /fr/
+
+  - title: "Recherche"
+    url: /fr/Research/
+
+  - title: "Présentations"
+    url: /fr/Talks/
+
+  - title: "Enseignement"
+    url: /fr/Teaching/
+
+  - title: "Divers"
+    url: /fr/Miscellaneous/
+
+  - title: "CV"
+    url: https://yanisbkt-econ.github.io/files/MyCV_FR.pdf

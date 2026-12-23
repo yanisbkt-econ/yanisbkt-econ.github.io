@@ -1,0 +1,59 @@
+locale                   : "en-GB"
+title                    : "Yanis Bekhti"
+title_separator          : "-"
+description              : "PhD candidate in Economics at Paris 1 Panthéon-Sorbonne University and the Catholic University of Milan, working on structural change, manufacturing and deindustrialisation."
+url                      : https://yanisbkt-econ.github.io
+baseurl                  : ""
+port                     : 4001
+
+author:
+  avatar           : "profile-avatar.jpg"
+  name             : "Yanis Bekhti"
+  email            : "yanis.bekhti@univ-paris1.fr"
+  email_label      : "Email (Paris 1)"
+  email2           : "yanis.bekhti@unicatt.it"
+  email2_label     : "Email (Milan)"
+  github           : "yanisbkt-econ"
+  linkedin         : "yanisbekhti"
+
+og_image                 : "profile-share.jpg"
+
+google_site_verification : u05AgWizd4rk2UaL6zuzQBx_--_XhtbIrWU4lQy5lpA
+bing_site_verification   : 41113DFEA861A1839C1606E87197372B
+
+include:
+  - _pages
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - README.md
+  - PRODUCT.md
+  - DESIGN.md
+
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: single
+  - scope:
+      path: "files/SE1_InterT_2025.pdf"
+    values:
+      sitemap: false
+  - scope:
+      path: "files/SE1_InterT_2026.pdf"
+    values:
+      sitemap: false
+
+sass:
+  style: compressed
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-redirect-from
+
+compress_html:
+  clippings: all
+  ignore:
+    envs: development

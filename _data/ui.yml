@@ -1,0 +1,35 @@
+bio:                { en: "PhD Candidate in Economics", fr: "Doctorant en économie" }
+affiliation_1:      { en: "Paris 1 Panthéon-Sorbonne",    fr: "Paris 1 Panthéon-Sorbonne" }
+affiliation_2:      { en: "Catholic University of Milan", fr: "Univ. Catholique de Milan" }
+last_update:        { en: "Last update:",                 fr: "Dernière mise à jour&nbsp;:" }
+powered_by:         { en: "Powered by",                   fr: "Propulsé par" }
+ampersand:          { en: "&amp;",                        fr: "et" }
+fork_of:            { en: "a fork of",                    fr: "dérivé de" }
+
+skip_to_content:    { en: "Skip to content",              fr: "Aller au contenu" }
+main_menu:          { en: "Main",                         fr: "Menu principal" }
+more_pages:         { en: "More pages",                   fr: "Autres pages" }
+language:           { en: "Language",                     fr: "Langue" }
+lang_name:          { en: "English",                      fr: "Français" }
+
+abstract:           { en: "Abstract",                     fr: "Résumé" }
+close:              { en: "Close",                        fr: "Fermer" }
+coming_soon:        { en: "Coming soon",                  fr: "Bientôt disponible" }
+
+click_to_collapse:  { en: "Click to collapse",            fr: "Cliquer pour replier" }
+click_to_expand:    { en: "Click to expand",              fr: "Cliquer pour déplier" }
+
+course:             { en: "Course:",                      fr: "Cours&nbsp;:" }
+role:               { en: "Role:",                        fr: "Rôle&nbsp;:" }
+level:              { en: "Level:",                       fr: "Niveau&nbsp;:" }
+venue:              { en: "Venue:",                       fr: "Université&nbsp;:" }
+date:               { en: "Date:",                        fr: "Date&nbsp;:" }
+coordinator:        { en: "Coordinator:",                 fr: "Responsable&nbsp;:" }
+teaching_hours:     { en: "Teaching hours:",              fr: "Volume horaire&nbsp;:" }
+supervision_hours:  { en: "Supervision hours:",           fr: "Volume horaire&nbsp;:" }
+tutoring_hours:     { en: "Tutoring hours:",              fr: "Volume horaire&nbsp;:" }
+taught_in:          { en: "Taught in:",                   fr: "Langue d'enseignement&nbsp;:" }
+location:           { en: "Location:",                    fr: "Lieu&nbsp;:" }
+employer:           { en: "Employer:",                    fr: "Employeur&nbsp;:" }
+evaluations:        { en: "Evaluations:",                 fr: "Évaluations&nbsp;:" }
+more_details:       { en: "More details:",                fr: "Plus de détails&nbsp;:" }

@@ -1,0 +1,32 @@
+<meta charset="utf-8">
+
+{% if lang == "en" and alt_page %}
+<script>
+  (function () {
+    try {
+      var store = window.localStorage, nav = window.navigator;
+      if (store.getItem("site-lang") || location.pathname.indexOf("/fr/") !== -1) return;
+      var first = (nav.languages && nav.languages[0]) || nav.language || "";
+      if (!/^fr\b/i.test(first) || nav.webdriver || /bot|crawl|spider|slurp|preview|lighthouse|headless/i.test(nav.userAgent)) return;
+      store.setItem("site-lang-test", "1");
+      store.removeItem("site-lang-test");
+      location.replace({{ base_path | append: alt_url | jsonify }} + location.search + location.hash);
+    } catch (e) {}
+  })();
+</script>
+{% endif %}
+
+{% include seo.html %}
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = "js";
+</script>
+
+<link rel="stylesheet" href="{{ base_path }}/assets/css/main.css?v={{ site.time | date: '%s' }}">
+
+<link rel="icon" href="{{ base_path }}/images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="{{ base_path }}/images/favicon-192x192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="{{ base_path }}/images/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">

@@ -1,0 +1,209 @@
+<script>
+(function () {
+  var nav = document.getElementById("site-nav");
+  var navButton = nav.querySelector("#site-nav > button");
+  var visibleLinks = nav.querySelector(".visible-links");
+  var hiddenLinks = nav.querySelector(".hidden-links");
+  var links = Array.prototype.slice.call(visibleLinks.children);
+  var langSwitch = nav.querySelector(".lang-switch");
+  var langButton = langSwitch.querySelector(".lang-switch__button");
+  var langMenu = langSwitch.querySelector(".lang-switch__menu");
+  var contactWrapper = document.querySelector(".author__urls-wrapper");
+  var contactButton = contactWrapper.querySelector("button");
+  var contactMenu = contactWrapper.querySelector(".author__urls");
+  var masthead = document.querySelector(".masthead");
+  var phone = window.matchMedia("(max-width: 48em)");
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var hints = { open: {{ site.data.ui.click_to_collapse[lang] | jsonify }}, closed: {{ site.data.ui.click_to_expand[lang] | jsonify }} };
+  var gap = 24;
+
+  function px(style, property) {
+    return parseFloat(style.getPropertyValue(property)) || 0;
+  }
+
+  function outerWidth(element) {
+    var style = getComputedStyle(element);
+    return element.getBoundingClientRect().width + px(style, "margin-left") + px(style, "margin-right");
+  }
+
+  function contentWidth(element) {
+    var style = getComputedStyle(element);
+    return element.getBoundingClientRect().width - px(style, "padding-left") - px(style, "padding-right") - px(style, "border-left-width") - px(style, "border-right-width");
+  }
+
+  function mastheadHeight() {
+    return masthead.getBoundingClientRect().height;
+  }
+
+  function scrollBehavior() {
+    return reducedMotion.matches ? "auto" : "smooth";
+  }
+
+  function setNav(open) {
+    hiddenLinks.classList.toggle("hidden", !open);
+    navButton.classList.toggle("close", open);
+    navButton.setAttribute("aria-expanded", open);
+  }
+
+  function setCompact(compact) {
+    navButton.classList.toggle("hidden", !compact);
+    nav.classList.toggle("greedy-nav--compact", compact);
+    if (!compact) setNav(false);
+  }
+
+  function showLinks(count) {
+    links.forEach(function (link, i) {
+      if (i < count && link.parentNode !== visibleLinks) visibleLinks.appendChild(link);
+    });
+    for (var i = links.length - 1; i >= count; i--) {
+      if (links[i].parentNode !== hiddenLinks) hiddenLinks.insertBefore(links[i], hiddenLinks.firstChild);
+    }
+    setCompact(count < links.length);
+  }
+
+  function linksFit() {
+    return outerWidth(visibleLinks) + outerWidth(langSwitch) <= contentWidth(nav) + 1;
+  }
+
+  function layoutNav() {
+    var count = phone.matches ? Math.min(3, links.length) : links.length;
+    nav.classList.remove("greedy-nav--tight");
+    showLinks(count);
+    if (phone.matches && !linksFit()) {
+      nav.classList.add("greedy-nav--tight");
+      if (!linksFit()) nav.classList.remove("greedy-nav--tight");
+    }
+    while (count > 0 && !linksFit()) showLinks(--count);
+  }
+
+  layoutNav();
+
+  var navWidth = window.innerWidth;
+  var layoutPending = false;
+  window.addEventListener("resize", function () {
+    if (layoutPending || window.innerWidth === navWidth) return;
+    layoutPending = true;
+    requestAnimationFrame(function () {
+      layoutPending = false;
+      navWidth = window.innerWidth;
+      layoutNav();
+    });
+  });
+
+  navButton.addEventListener("click", function () {
+    setNav(hiddenLinks.classList.contains("hidden"));
+  });
+
+  function setLangMenu(open, focusButton) {
+    if (open) setNav(false);
+    langMenu.hidden = !open;
+    langButton.setAttribute("aria-expanded", open);
+    if (!open && focusButton) langButton.focus();
+  }
+
+  langButton.addEventListener("click", function () {
+    setLangMenu(langMenu.hidden);
+  });
+
+  langSwitch.addEventListener("keydown", function (event) {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    var items = Array.prototype.slice.call(langSwitch.querySelectorAll(".lang-switch__item"));
+    var i = items.indexOf(document.activeElement);
+    var down = event.key === "ArrowDown";
+    event.preventDefault();
+    if (langMenu.hidden) setLangMenu(true);
+    i = i < 0 ? (down ? 0 : items.length - 1) : (i + (down ? 1 : items.length - 1)) % items.length;
+    items[i].focus();
+  });
+
+  langSwitch.addEventListener("focusout", function (event) {
+    if (event.relatedTarget && !langSwitch.contains(event.relatedTarget)) setLangMenu(false);
+  });
+
+  langMenu.addEventListener("click", function (event) {
+    var link = event.target.closest("a[hreflang]");
+    if (!link) return;
+    try { window.localStorage.setItem("site-lang", link.getAttribute("hreflang")); } catch (e) {}
+  });
+
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted) setLangMenu(false);
+  });
+
+  function setContact(open) {
+    contactMenu.classList.toggle("is-open", open);
+    contactButton.setAttribute("aria-expanded", open);
+  }
+
+  contactButton.addEventListener("click", function () {
+    contactMenu.style.setProperty("--trigger-center", contactButton.getBoundingClientRect().width / 2 + "px");
+    setContact(!contactMenu.classList.contains("is-open"));
+  });
+
+  function contentBottom(panel) {
+    var inner = panel.querySelector(".disclosure__inner") || panel;
+    var bottom = inner.getBoundingClientRect().top;
+    Array.prototype.forEach.call(inner.children, function (child) {
+      bottom = Math.max(bottom, child.getBoundingClientRect().bottom);
+    });
+    return bottom;
+  }
+
+  function reveal(button, panel, anchor) {
+    setTimeout(function () {
+      if (button.getAttribute("aria-expanded") !== "true") return;
+      var bottom = contentBottom(panel);
+      if (bottom <= window.innerHeight) return;
+      var distance = Math.min(bottom + gap - window.innerHeight, anchor.getBoundingClientRect().top - mastheadHeight() - gap);
+      if (Math.abs(distance) >= 1) window.scrollTo({ top: window.pageYOffset + distance, behavior: scrollBehavior() });
+    }, 350);
+  }
+
+  function setDisclosure(button, open) {
+    var panel = document.getElementById(button.getAttribute("aria-controls"));
+    var hint = button.querySelector(".toggle-hint");
+    var paper = button.closest(".paper");
+    button.setAttribute("aria-expanded", open);
+    panel.classList.toggle("is-collapsed", !open);
+    if (hint) hint.textContent = open ? hints.open : hints.closed;
+    if (paper) paper.classList.toggle("is-open", open);
+    if (open) reveal(button, panel, (paper && paper.querySelector(".paper__title")) || button.closest(".teaching-column") || button.closest(".section-heading") || button);
+  }
+
+  function closePaper(paper) {
+    var toggle = paper.querySelector("[data-disclosure][aria-expanded=\"true\"]");
+    if (!toggle) return;
+    setDisclosure(toggle, false);
+    toggle.focus({ preventScroll: true });
+    var limit = mastheadHeight();
+    var titleTop = paper.querySelector(".paper__title").getBoundingClientRect().top;
+    if (titleTop < limit) window.scrollTo({ top: window.pageYOffset + titleTop - limit - gap, behavior: scrollBehavior() });
+  }
+
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    var disclosure = target.closest("[data-disclosure]");
+    var paperClose = target.closest("[data-paper-close]");
+    if (disclosure) setDisclosure(disclosure, disclosure.getAttribute("aria-expanded") !== "true");
+    if (paperClose && paperClose.closest(".paper")) closePaper(paperClose.closest(".paper"));
+    if (!nav.contains(target)) setNav(false);
+    if (!langSwitch.contains(target)) setLangMenu(false);
+    if (!contactWrapper.contains(target)) setContact(false);
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    if (!hiddenLinks.classList.contains("hidden")) {
+      setNav(false);
+      navButton.focus();
+    }
+    if (!langMenu.hidden) setLangMenu(false, true);
+    if (contactMenu.classList.contains("is-open")) {
+      setContact(false);
+      contactButton.focus();
+    }
+  });
+
+  document.addEventListener("touchstart", function () {}, { passive: true });
+})();
+</script>

@@ -1,0 +1,45 @@
+.masthead {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 20;
+  background: #fff;
+  border-bottom: 2px solid #000;
+
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    background: rgba(255, 255, 255, 0.8);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+            backdrop-filter: saturate(180%) blur(20px);
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    background: #fff;
+    -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+  }
+
+  &__inner-wrap {
+    max-width: $container-width;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0.5em 1em;
+
+    @media (min-width: $x-large) {
+      max-width: $max-width;
+    }
+
+    nav {
+      z-index: 10;
+    }
+  }
+}
+
+.masthead__menu ul {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+}
+
+.masthead__menu-item {
+  white-space: nowrap;
+}

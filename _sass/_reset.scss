@@ -1,0 +1,62 @@
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible,
+.skip-link:focus {
+  outline: 2px solid $accent-color;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: $background-color;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+::selection {
+  color: #fff;
+  background: #000;
+}
+
+a {
+  color: $link-color;
+}
+
+a:hover,
+a:active {
+  outline: 0;
+}
+
+sup {
+  position: relative;
+  top: -0.5em;
+  font-size: 75%;
+  line-height: 0;
+  vertical-align: baseline;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+button {
+  margin: 0;
+  font-size: 100%;
+  line-height: normal;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+button::-moz-focus-inner {
+  padding: 0;
+  border: 0;
+}

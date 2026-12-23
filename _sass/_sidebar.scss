@@ -1,0 +1,286 @@
+.sidebar {
+  @include clearfix;
+  margin-bottom: 1em;
+  transform: translate3d(0, 0, 0);
+
+  @media screen and (min-width: 1024px) {
+    height: 100vh;
+    overflow-y: auto;
+    position: fixed;
+    padding-top: $masthead-height;
+  }
+
+  @media (min-width: $large) {
+    width: 15.2542372881%;
+    float: left;
+    margin-right: 1.6949152542%;
+  }
+
+  @media (min-width: $x-large) {
+    max-width: $sidebar-link-max-width;
+    padding-right: 0;
+  }
+
+  p, li {
+    font-size: $type-size-6;
+    line-height: 1.5;
+  }
+
+  img {
+    width: 100%;
+  }
+}
+
+.author__avatar {
+  display: table-cell;
+  vertical-align: top;
+  width: 36px;
+  height: 36px;
+
+  @media (min-width: $large) {
+    display: block;
+    width: auto;
+    height: auto;
+  }
+
+  img {
+    max-width: 150px;
+    border: 1px solid #000;
+    border-radius: 6px;
+  }
+}
+
+.author__content {
+  display: table-cell;
+  vertical-align: top;
+  padding-left: 15px;
+  padding-right: 25px;
+  line-height: 1;
+
+  @media (min-width: $large) {
+    display: block;
+    width: 100%;
+    max-width: 150px;
+    margin-bottom: 14px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+.sidebar .author__name {
+  margin: 0;
+  font-size: $type-size-5;
+  font-weight: bold;
+  line-height: 1.2;
+
+  @media (min-width: $large) {
+    margin-top: 12px;
+  }
+}
+
+.sidebar .author__bio {
+  margin: 0;
+  color: $muted-text-color;
+
+  @media (min-width: $large) {
+    margin-top: 4px;
+
+    &::after {
+      content: "";
+      display: block;
+      margin-top: 12px;
+      border-bottom: 1px solid $light-gray;
+    }
+  }
+}
+
+.sidebar .author__desktop {
+  display: none;
+
+  @media screen and (min-width: 1024px) {
+    display: block;
+  }
+}
+
+@media (max-width: $below-large) {
+  .author__profile {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1em;
+  }
+
+  .author__avatar,
+  .author__urls-wrapper {
+    flex: none;
+  }
+
+  .author__content {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-right: 15px;
+  }
+
+  .sidebar .author__name {
+    display: inline;
+    margin-right: 0.4em;
+  }
+
+  .sidebar .author__bio {
+    display: inline-block;
+  }
+}
+
+.author__urls-wrapper {
+  position: relative;
+  display: table-cell;
+  vertical-align: middle;
+  z-index: 10;
+  cursor: pointer;
+
+  li:last-child {
+    a {
+      margin-bottom: 0;
+    }
+  }
+
+  @media (min-width: $large) {
+    display: block;
+  }
+
+  button {
+    margin-bottom: 0;
+    min-height: 2.75rem;
+    -webkit-tap-highlight-color: transparent;
+    transition: $press-transition;
+
+    &:active {
+      transform: scale(0.96);
+    }
+
+    @media (min-width: $large) {
+      display: none;
+    }
+  }
+}
+
+.author__urls {
+  position: absolute;
+  right: 0;
+  margin-top: 0;
+  padding: 10px;
+  list-style-type: none;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  background: #fff;
+  z-index: -1;
+  box-shadow: 0 0 10px rgba(#000, 0.25);
+  cursor: default;
+
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(0.94);
+  transform-origin: calc(100% - var(--trigger-center, 2.5rem)) -10px;
+  pointer-events: none;
+  transition: opacity 0.15s ease-in, transform 0.2s $ease-in, visibility 0s 0.2s;
+
+  &.is-open {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition: opacity 0.2s ease-out, transform 0.3s $ease-out, visibility 0s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+  }
+
+  @media (min-width: $large) {
+    display: block;
+    position: relative;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition: none;
+  }
+
+  &:before {
+    display: block;
+    content: "";
+    position: absolute;
+    top: -11px;
+    right: calc(var(--trigger-center, 2.5rem) - 10px);
+    width: 0;
+    border-style: solid;
+    border-width: 0 10px 10px;
+    border-color: $border-color transparent;
+    z-index: 0;
+
+    @media (min-width: $large) {
+      display: none;
+    }
+  }
+
+  &:after {
+    display: block;
+    content: "";
+    position: absolute;
+    top: -10px;
+    right: calc(var(--trigger-center, 2.5rem) - 10px);
+    width: 0;
+    border-style: solid;
+    border-width: 0 10px 10px;
+    border-color: #fff transparent;
+    z-index: 1;
+
+    @media (min-width: $large) {
+      display: none;
+    }
+  }
+
+  li {
+    white-space: nowrap;
+  }
+
+  .author__affiliation {
+    white-space: normal;
+
+    a {
+      padding-left: 1.75em;
+      text-indent: -1.75em;
+    }
+  }
+
+  a {
+    display: block;
+    margin-bottom: 5px;
+    padding-right: 5px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    color: inherit;
+    font-size: $type-size-5;
+    text-decoration: none;
+    transition: color 0.15s ease-out;
+
+    .icon {
+      width: 1.25em;
+      height: 1em;
+      margin-right: 0.5em;
+      vertical-align: -0.125em;
+      color: #000;
+      fill: currentColor;
+      transition: color 0.15s ease-out;
+    }
+
+    &:hover,
+    &:hover .icon {
+      color: $accent-color;
+    }
+  }
+}
