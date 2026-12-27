@@ -1,7 +1,7 @@
 ---
 permalink: /
 title: ""
-description: "PhD candidate in Economics working on structural change, manufacturing and deindustrialisation."
+description: "I am a PhD candidate in Economics, enrolled in a joint programme between the Catholic University of Milan and Paris 1 Panthéon-Sorbonne University. My research lies in the field of development macroeconomics and examines the extent to which structural change, and industrialisation in particular, remains an effective driver of catch-up for developing countries."
 lang: en
 ref: home
 redirect_from:

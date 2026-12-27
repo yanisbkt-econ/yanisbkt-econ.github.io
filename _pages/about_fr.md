@@ -1,7 +1,7 @@
 ---
 permalink: /fr/
 title: ""
-description: "Doctorant en économie travaillant sur le changement structurel, l'industrie manufacturière et la désindustrialisation."
+description: "Je suis doctorant en économie dans le cadre d'une cotutelle de thèse entre l'Université Catholique du Sacré-Cœur de Milan et l'Université Paris 1 Panthéon-Sorbonne. Mes recherches s'inscrivent dans le champ de la macroéconomie du développement et examinent dans quelle mesure les mutations sectorielles, et en particulier l'industrialisation, demeurent des leviers efficaces pour le rattrapage des pays en développement."
 lang: fr
 ref: home
 ---
